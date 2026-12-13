@@ -52,8 +52,8 @@ if (/^0\.8\./.test(manifest.version)) {
   const semver=resolveSemver({root});
   assert.equal(manifest.engines?.dsh,localManifest.engines?.dsh,'Packaged DSH support range matches the reviewed manifest');
   assert.deepEqual(manifest.peerDependencies,localManifest.peerDependencies,'Packaged host peer ranges match the reviewed manifest');
-  for(const version of ['0.2.0-rc.2','0.2.1-alpha.5','0.2.1-rc.1','0.2.1'])assert.ok(versionSatisfies(version,manifest.engines.dsh,semver),`Declared DSH range supports ${version}`);
-  for(const version of ['0.2.0-rc.1','0.3.0-alpha.1','0.3.0','1.0.0'])assert.ok(!versionSatisfies(version,manifest.engines.dsh,semver),`Declared DSH range excludes ${version}`);
+  for(const version of ['0.2.0-rc.2','0.2.1-alpha.5','0.2.1-rc.1','0.2.1','0.3.0-rc.1','0.3.0'])assert.ok(versionSatisfies(version,manifest.engines.dsh,semver),`Declared DSH range supports ${version}`);
+  for(const version of ['0.2.0-rc.1','0.4.0-alpha.1','0.4.0','1.0.0'])assert.ok(!versionSatisfies(version,manifest.engines.dsh,semver),`Declared DSH range excludes ${version}`);
 }
 const originalFixed=[
   'LICENSE','README.md','cordis.patch.yml','package.json',
